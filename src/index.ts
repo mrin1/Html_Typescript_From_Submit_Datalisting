@@ -33,7 +33,12 @@ function handleSubmit(event: SubmitEvent) {
 
 
 function displayUserList(){
-      document.getElementById("userList") as HTMLDListElement
-      list.innerHTML = "";
-
+     let list =  document.getElementById("userList") as HTMLDListElement
+      list.innerHTML = ""
+      
+      userList.map((val)=>{
+        const li = document.createElement("li")
+        li.innerText = 'id: ${val.id} name:${val.name} email : ${val.email}'
+         list.appendChild(li)
+      })
 }
